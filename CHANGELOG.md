@@ -1,5 +1,12 @@
 # Changelog
 
+## [24.7.0](https://github.com/valeriosillari/zitronenstrasse/compare/24.6.0...24.7.0) (2026-12-02)
+
+
+### Features
+
+* try to read node version from package json on CI ([#125](https://github.com/valeriosillari/zitronenstrasse/issues/125)) ([2f08a5f](https://github.com/valeriosillari/zitronenstrasse/commit/2f08a5fb00d48d1f3f55e897174afad3b6de37c1))
+
 ## [24.6.0](https://github.com/valeriosillari/zitronenstrasse/compare/24.5.0...24.6.0) (2026-11-28)
 
 
