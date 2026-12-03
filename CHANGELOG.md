@@ -1,5 +1,12 @@
 # Changelog
 
+## [24.9.0](https://github.com/valeriosillari/zitronenstrasse/compare/24.8.0...24.9.0) (2026-12-03)
+
+
+### Features
+
+* use action 5 (node 26) ([#129](https://github.com/valeriosillari/zitronenstrasse/issues/129)) ([3c2980c](https://github.com/valeriosillari/zitronenstrasse/commit/3c2980cb313e69ee21f0253999720361e8f72cfa))
+
 ## [24.8.0](https://github.com/valeriosillari/zitronenstrasse/compare/24.7.0...24.8.0) (2026-12-03)
 
 
