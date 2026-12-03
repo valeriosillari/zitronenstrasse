@@ -1,5 +1,12 @@
 # Changelog
 
+## [24.8.0](https://github.com/valeriosillari/zitronenstrasse/compare/24.7.0...24.8.0) (2026-12-03)
+
+
+### Features
+
+* fix logic for release ([#127](https://github.com/valeriosillari/zitronenstrasse/issues/127)) ([0d7668a](https://github.com/valeriosillari/zitronenstrasse/commit/0d7668a616f4d5716dc870bf3b313540d61250d3))
+
 ## [24.7.0](https://github.com/valeriosillari/zitronenstrasse/compare/24.6.0...24.7.0) (2026-12-02)
 
 
