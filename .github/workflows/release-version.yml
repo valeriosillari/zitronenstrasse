@@ -15,7 +15,7 @@ jobs:
         steps:
             - name: Create or update release pull request
               id: release
-              uses: googleapis/release-please-action@v4
+              uses: googleapis/release-please-action@v5
               with:
                   # The token used to create the release pull request.
                   # set and stored on github | no need on repo itself, but on github workflow
