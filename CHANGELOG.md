@@ -1,5 +1,12 @@
 # Changelog
 
+## [24.10.0](https://github.com/valeriosillari/zitronenstrasse/compare/24.9.0...24.10.0) (2026-12-05)
+
+
+### Features
+
+* updated nuxt version ([#132](https://github.com/valeriosillari/zitronenstrasse/issues/132)) ([1c042ed](https://github.com/valeriosillari/zitronenstrasse/commit/1c042ed0156649c791c928f89735e1ad648048dd))
+
 ## [24.9.0](https://github.com/valeriosillari/zitronenstrasse/compare/24.8.0...24.9.0) (2026-12-03)
 
 
