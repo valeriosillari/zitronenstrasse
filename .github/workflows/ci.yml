@@ -2,6 +2,10 @@ name: CI
 
 on:
     push:
+        # run CI at each new commit or branch merge on main branch
+        # skip CI for a new PR creation or release branch
+        branches:
+            - '**'
 
 permissions:
     contents: read
