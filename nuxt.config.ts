@@ -43,6 +43,7 @@ export default defineNuxtConfig({
         '@vueuse/nuxt',
         'nuxt-gtag',
         '@nuxtjs/google-fonts',
+        '@sentry/nuxt/module',
     ],
 
     googleFonts: {
@@ -169,4 +170,13 @@ export default defineNuxtConfig({
     },
 
     compatibilityDate: '2025-03-14',
+
+    sentry: {
+        org: 'own-code-jy',
+        project: 'zitronenstrasse',
+    },
+
+    sourcemap: {
+        client: 'hidden',
+    },
 })
