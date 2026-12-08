@@ -16,11 +16,15 @@ class SentryExampleFrontendError extends Error {
 const hasSentError = ref(false)
 const isConnected = ref(true)
 
+useHead({
+    title: 'Sentry Onboarding',
+})
+
 onMounted(async () => {
     try {
         const result = await Sentry.diagnoseSdkConnectivity()
         isConnected.value = result !== 'sentry-unreachable'
-    } catch (error) {
+    } catch {
         isConnected.value = false
     }
 })
@@ -48,7 +52,6 @@ async function getSentryData() {
 </script>
 
 <template>
-    <title>Sentry Onboarding</title>
     <div>
         <main>
             <div class="flex-spacer" />
@@ -81,8 +84,8 @@ async function getSentryData() {
 
             <button
                 type="button"
-                @click="getSentryData"
                 :disabled="!isConnected"
+                @click="getSentryData"
             >
                 <span> Throw Sample Error </span>
             </button>
