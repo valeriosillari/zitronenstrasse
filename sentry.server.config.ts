@@ -7,7 +7,7 @@ Sentry.init({
             ? 'PROD'
             : process.env.VERCEL_ENV === 'preview'
               ? 'PREVIEW'
-              : process.env.SENTRY_ENVIRONMENT || 'development',
+              : process.env.SENTRY_ENVIRONMENT || 'LOCAL',
 
     // We recommend adjusting this value in production, or using tracesSampler
     // for finer control

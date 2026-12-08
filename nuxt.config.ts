@@ -36,7 +36,7 @@ export default defineNuxtConfig({
                     ? 'PROD'
                     : process.env.VERCEL_ENV === 'preview'
                       ? 'PREVIEW'
-                      : process.env.SENTRY_ENVIRONMENT || 'development',
+                      : process.env.SENTRY_ENVIRONMENT || 'LOCAL',
         },
     },
 
