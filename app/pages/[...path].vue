@@ -23,6 +23,7 @@ definePageMeta({
 })
 
 const route = useRoute()
+useNavigationResetOnMount()
 const path = route.params.path
 const urlReference = Array.isArray(path) ? path.join('/') : path
 

@@ -6,6 +6,8 @@ Feel free to delete this file.
 <script setup>
 import * as Sentry from '@sentry/nuxt'
 
+useNavigationResetOnMount()
+
 class SentryExampleFrontendError extends Error {
     constructor(message) {
         super(message)

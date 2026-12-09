@@ -18,6 +18,8 @@
 <script setup lang="ts">
 import HOME_LINK from '@Config/homeLink'
 
+useNavigationResetOnMount()
+
 const runtimeConfig = useRuntimeConfig()
 
 const props = defineProps({

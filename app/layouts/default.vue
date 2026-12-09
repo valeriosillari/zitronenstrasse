@@ -14,7 +14,6 @@
 
 <script lang="ts" setup>
 const navigationStore = useNavigationStore()
-const route = useRoute()
 const isHtmlClassJsEnabled = ref(false)
 
 useHead({
@@ -27,11 +26,6 @@ useHead({
         ),
     },
 })
-
-watch(
-    () => route.fullPath,
-    () => navigationStore.resetNavState()
-)
 
 onMounted(() => {
     isHtmlClassJsEnabled.value = true

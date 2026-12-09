@@ -3,3 +3,7 @@
         <OrganismsMapOffCanvasStructure />
     </div>
 </template>
+
+<script setup lang="ts">
+useNavigationResetOnMount()
+</script>
