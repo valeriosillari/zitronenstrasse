@@ -6,11 +6,9 @@
 
             <h1>{{ title }}</h1>
 
-            <AtomsButton
-                class-names="btn"
-                text="Back to Homepage"
-                @click-btn="handleError"
-            />
+            <NuxtLink :to="HOME_LINK.url" class="error-home-link" external>
+                Back to Homepage
+            </NuxtLink>
         </div>
     </div>
 </template>
@@ -28,13 +26,6 @@ const props = defineProps({
 })
 const { title } = props
 
-const handleError = () => {
-    clearError({
-        // home
-        redirect: HOME_LINK.url,
-    })
-}
-
 useHead({
     title: `Ops! Error Page | ${runtimeConfig.public.headTitleString}`,
 })
@@ -45,6 +36,18 @@ useHead({
 .error-container
     margin: 40px auto
     text-align: center
+
+.error-home-link
+    display: inline-block
+    background: $color_btn_bg
+    border: 1px solid $color_btn_border
+    color: $color_btn_txt
+    padding: 4px 7.5px
+    text-decoration: none
+
+    &:hover
+        border-color: $color_btn_border_hvr
+        color: $color_btn_txt_hvr
 
 .svg-icon-compass
     display: block
