@@ -1,16 +1,18 @@
 <template>
-    <div role="main" class="error-container">
-        <div class="container">
-            <!-- css bg as svg | compass -->
-            <span class="svg-icon-compass" />
+    <NuxtLayout>
+        <div class="error-container">
+            <div class="container">
+                <!-- css bg as svg | compass -->
+                <span class="svg-icon-compass" />
 
-            <h1>{{ title }}</h1>
+                <h1>{{ title }}</h1>
 
-            <NuxtLink :to="HOME_LINK.url" class="error-home-link" external>
-                Back to Homepage
-            </NuxtLink>
+                <NuxtLink :to="HOME_LINK.url" class="error-home-link" external>
+                    Back to Homepage
+                </NuxtLink>
+            </div>
         </div>
-    </div>
+    </NuxtLayout>
 </template>
 
 <script setup lang="ts">
