@@ -108,15 +108,6 @@ async function getSentryData() {
 </template>
 
 <style scoped>
-:global(body) {
-    margin: 0;
-
-    @media (prefers-color-scheme: dark) {
-        color: #ededed;
-        background-color: #0a0a0a;
-    }
-}
-
 main {
     display: flex;
     min-height: 100vh;
