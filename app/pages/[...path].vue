@@ -18,25 +18,40 @@ import { documentToHtmlString } from '@contentful/rich-text-html-renderer'
 import GQL_QUERY_PAGE_BY_URL_REFERENCE from '@/graphql/page'
 import type { TypePageCollection } from '@Types/TypePageCollection'
 
+definePageMeta({
+    key: (route) => route.path,
+})
+
 const route = useRoute()
+const path = route.params.path
+const urlReference = Array.isArray(path) ? path.join('/') : path
 
 const runtimeConfig = useRuntimeConfig()
 
-const gql_query_vars = {
-    limit: runtimeConfig.public.limitQueryGql,
-    urlReference: route.params.id,
-}
-
-const { data } = await useAsyncQuery<TypePageCollection>(
+const { data, error } = await useAsyncQuery<TypePageCollection>(
     GQL_QUERY_PAGE_BY_URL_REFERENCE,
-    gql_query_vars
+    {
+        limit: runtimeConfig.public.limitQueryGql,
+        urlReference,
+    }
 )
+
+if (error.value) {
+    throw error.value
+}
 
 const page = data.value?.pageCollection?.items[0]
 
-// If there's no data/page, throw an error to trigger the error page
+const pageNotFoundError = () => {
+    return createError({
+        statusCode: 404,
+        message: 'Page not found. YO',
+        fatal: true,
+    })
+}
+
 if (!page) {
-    throw createError({ statusCode: 404, message: 'Page not found' })
+    throw pageNotFoundError()
 }
 
 const pageTitle = computed(() => {

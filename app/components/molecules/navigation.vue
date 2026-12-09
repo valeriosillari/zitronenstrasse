@@ -9,7 +9,7 @@
                 <NuxtLink
                     class="navigation-link"
                     :title="link.title"
-                    :to="link.urlReference"
+                    :to="link.to"
                 >
                     {{ link.title }}
                 </NuxtLink>
@@ -34,10 +34,13 @@ const { pages } = await usePageList(['about', 'contacts'])
 const navigationLinks = computed(() => [
     // home
     {
-        urlReference: HOME_LINK.url,
+        to: HOME_LINK.url,
         title: HOME_LINK.text,
     },
-    ...pages.value,
+    ...pages.value.map(({ title, urlReference }) => ({
+        to: `/${urlReference}`,
+        title,
+    })),
 ])
 </script>
 
