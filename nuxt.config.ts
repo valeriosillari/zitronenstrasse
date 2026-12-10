@@ -31,6 +31,7 @@ export default defineNuxtConfig({
             headTitleString: CONFIG.title,
             googleMapKey: process.env.GOOGLE_MAP_KEY,
             googleMapStyleMapId: process.env.GOOGLE_MAP_STYLE_MAP_ID,
+            sentryEnvironment: process.env.VERCEL_ENV || 'development',
         },
     },
 
@@ -43,6 +44,7 @@ export default defineNuxtConfig({
         '@vueuse/nuxt',
         'nuxt-gtag',
         '@nuxtjs/google-fonts',
+        '@sentry/nuxt/module',
     ],
 
     googleFonts: {
@@ -169,4 +171,14 @@ export default defineNuxtConfig({
     },
 
     compatibilityDate: '2025-03-14',
+
+    sentry: {
+        configDir: fileURLToPath(new URL('./config/sentry', import.meta.url)),
+        org: 'valerio-sillari',
+        project: 'zitronenstrasse',
+    },
+
+    sourcemap: {
+        client: 'hidden',
+    },
 })

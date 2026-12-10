@@ -38,6 +38,7 @@
         "@nuxtjs/google-fonts": "^3.2.0",
         "@nuxtjs/sitemap": "^8.3.0",
         "@pinia/nuxt": "^0.5.1",
+        "@sentry/nuxt": "^11",
         "@trivago/prettier-plugin-sort-imports": "^6.0.2",
         "@vueuse/core": "^13.0.0",
         "@vueuse/nuxt": "^13.0.0",
