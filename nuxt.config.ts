@@ -31,12 +31,7 @@ export default defineNuxtConfig({
             headTitleString: CONFIG.title,
             googleMapKey: process.env.GOOGLE_MAP_KEY,
             googleMapStyleMapId: process.env.GOOGLE_MAP_STYLE_MAP_ID,
-            sentryEnvironment:
-                process.env.VERCEL_ENV === 'production'
-                    ? 'PROD'
-                    : process.env.VERCEL_ENV === 'preview'
-                      ? 'PREVIEW'
-                      : process.env.SENTRY_ENVIRONMENT || 'LOCAL',
+            sentryEnvironment: process.env.VERCEL_ENV || 'development',
         },
     },
 
@@ -178,6 +173,7 @@ export default defineNuxtConfig({
     compatibilityDate: '2025-03-14',
 
     sentry: {
+        configDir: fileURLToPath(new URL('./config/sentry', import.meta.url)),
         org: 'valerio-sillari',
         project: 'zitronenstrasse',
     },

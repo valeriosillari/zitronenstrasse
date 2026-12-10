@@ -1,5 +1,19 @@
 # Changelog
 
+## [24.10.2](https://github.com/valeriosillari/zitronenstrasse/compare/24.10.1...24.10.2) (2026-12-10)
+
+
+### Features
+
+* cleanup sentry ([#136](https://github.com/valeriosillari/zitronenstrasse/issues/136)) ([9829a20](https://github.com/valeriosillari/zitronenstrasse/commit/9829a20e2e8ab61333a4e75b16ce2c7e722d26a1))
+
+## [24.10.1](https://github.com/valeriosillari/zitronenstrasse/compare/24.10.0...24.10.1) (2026-12-10)
+
+
+### Features
+
+* add sentry ([#134](https://github.com/valeriosillari/zitronenstrasse/issues/134)) ([a053197](https://github.com/valeriosillari/zitronenstrasse/commit/a05319701184d41a31c6b4ff3cd424c22043de26))
+
 ## [24.10.0](https://github.com/valeriosillari/zitronenstrasse/compare/24.9.0...24.10.0) (2026-12-05)
 
 
