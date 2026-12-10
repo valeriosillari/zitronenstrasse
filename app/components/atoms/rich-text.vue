@@ -3,13 +3,12 @@
 </template>
 
 <script lang="ts" setup>
-import sanitizeHtml from 'sanitize-html'
-
 const props = defineProps<{
     richText: string
 }>()
 
-const safeRichText = computed(() => sanitizeHtml(props.richText))
+const { default: sanitizeHtml } = await import('sanitize-html')
+const safeRichText = sanitizeHtml(props.richText)
 </script>
 
 <style lang="sass">
