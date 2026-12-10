@@ -29,7 +29,6 @@ const path = route.params.path
 const urlReference = Array.isArray(path) ? path.join('/') : path
 
 const runtimeConfig = useRuntimeConfig()
-const requestEvent = useRequestEvent()
 
 const { data, error } = await useAsyncQuery<TypePageCollection>(
     GQL_QUERY_PAGE_BY_URL_REFERENCE,
@@ -45,8 +44,11 @@ if (error.value) {
 
 const page = data.value?.pageCollection?.items[0]
 
-if (!page && requestEvent) {
-    setResponseStatus(requestEvent, 404, 'Not Found')
+if (!page) {
+    throw createError({
+        statusCode: 404,
+        statusMessage: 'Page not found.',
+    })
 }
 
 const pageTitle = computed(() => {

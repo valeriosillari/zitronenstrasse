@@ -26,7 +26,7 @@ withDefaults(
         isReloadHome?: boolean
     }>(),
     {
-        title: 'Page not found.',
+        title: 'Something went wrong.',
     }
 )
 

@@ -1,6 +1,9 @@
 <template>
     <NuxtLayout>
-        <OrganismsErrorPage :title="title" is-reload-home />
+        <OrganismsErrorPage
+            :title="error.statusMessage"
+            is-reload-home
+        />
     </NuxtLayout>
 </template>
 
@@ -8,6 +11,8 @@
 useNavigationResetOnMount()
 
 defineProps<{
-    title?: string
+    error: {
+        statusMessage?: string
+    }
 }>()
 </script>
