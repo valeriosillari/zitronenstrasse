@@ -25,11 +25,11 @@ definePageMeta({
 })
 
 const route = useRoute()
-useNavigationResetOnMount()
 const path = route.params.path
 const urlReference = Array.isArray(path) ? path.join('/') : path
 
 const runtimeConfig = useRuntimeConfig()
+const requestEvent = useRequestEvent()
 
 const { data, error } = await useAsyncQuery<TypePageCollection>(
     GQL_QUERY_PAGE_BY_URL_REFERENCE,
@@ -45,8 +45,8 @@ if (error.value) {
 
 const page = data.value?.pageCollection?.items[0]
 
-if (!page) {
-    setResponseStatus(404, 'Not Found')
+if (!page && requestEvent) {
+    setResponseStatus(requestEvent, 404, 'Not Found')
 }
 
 const pageTitle = computed(() => {
@@ -65,6 +65,8 @@ const pageMetaTitle = computed(() => {
 })
 
 const urlDynamicUrl = `${runtimeConfig.public.appMainUrl}${route.fullPath}`
+
+useNavigationResetOnMount()
 
 if (page) {
     useHead({
