@@ -8,7 +8,7 @@
 
             <NuxtLink
                 :to="HOME_LINK.url"
-                :external="reloadHome"
+                :external="isReloadHome"
                 class="error-home-link"
             >
                 Back to Homepage
@@ -23,7 +23,7 @@ import HOME_LINK from '@Config/homeLink'
 withDefaults(
     defineProps<{
         title?: string
-        reloadHome?: boolean
+        isReloadHome?: boolean
     }>(),
     {
         title: 'Page not found.',
