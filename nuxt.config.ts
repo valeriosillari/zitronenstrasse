@@ -173,6 +173,7 @@ export default defineNuxtConfig({
     compatibilityDate: '2025-03-14',
 
     sentry: {
+        configDir: fileURLToPath(new URL('./config/sentry', import.meta.url)),
         org: 'valerio-sillari',
         project: 'zitronenstrasse',
     },
