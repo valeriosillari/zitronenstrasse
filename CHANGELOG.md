@@ -1,5 +1,12 @@
 # Changelog
 
+## [24.10.1](https://github.com/valeriosillari/zitronenstrasse/compare/24.10.0...24.10.1) (2026-12-10)
+
+
+### Features
+
+* add sentry ([#134](https://github.com/valeriosillari/zitronenstrasse/issues/134)) ([a053197](https://github.com/valeriosillari/zitronenstrasse/commit/a05319701184d41a31c6b4ff3cd424c22043de26))
+
 ## [24.10.0](https://github.com/valeriosillari/zitronenstrasse/compare/24.9.0...24.10.0) (2026-12-05)
 
 
