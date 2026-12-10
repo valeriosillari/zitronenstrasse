@@ -64,7 +64,6 @@ Meaning: you can generate at deploy, but then you should use a GraphQL an "exter
 
 ### NICE TO HAVE
 
-- error page : 1) use layout, show FOOTER. 2) no transition effect 3) button back with NO js
 - filter (where) for data of single page (gql query)
 - check speed insight (June 2019). load map better (and later), for performance
 

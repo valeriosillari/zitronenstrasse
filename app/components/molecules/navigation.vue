@@ -37,7 +37,10 @@ const navigationLinks = computed(() => [
         urlReference: HOME_LINK.url,
         title: HOME_LINK.text,
     },
-    ...pages.value,
+    ...pages.value.map(({ title, urlReference }) => ({
+        urlReference: `/${urlReference}`,
+        title,
+    })),
 ])
 </script>
 

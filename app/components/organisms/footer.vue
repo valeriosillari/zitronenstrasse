@@ -20,7 +20,7 @@
                             :key="link.title"
                             class="footer-link"
                             :title="link.title"
-                            :to="link.urlReference"
+                            :to="`/${link.urlReference}`"
                         >
                             {{ link.title }}
                         </NuxtLink>

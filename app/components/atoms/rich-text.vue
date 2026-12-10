@@ -3,13 +3,15 @@
 </template>
 
 <script lang="ts" setup>
-import sanitizeHtml from 'sanitize-html'
-
 const props = defineProps<{
     richText: string
 }>()
 
-const safeRichText = computed(() => sanitizeHtml(props.richText))
+// Dynamic Import
+// Load sanitize-html dynamically so it only loads when this component is created.
+// Avoid issue for pages with no rich text (wrong route / id pages)
+const { default: sanitizeHtml } = await import('sanitize-html')
+const safeRichText = sanitizeHtml(props.richText)
 </script>
 
 <style lang="sass">
