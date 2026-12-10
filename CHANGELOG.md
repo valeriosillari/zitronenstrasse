@@ -1,5 +1,12 @@
 # Changelog
 
+## [24.11.0](https://github.com/valeriosillari/zitronenstrasse/compare/24.10.2...24.11.0) (2026-12-10)
+
+
+### Features
+
+* layout error page ([#138](https://github.com/valeriosillari/zitronenstrasse/issues/138)) ([74cb3be](https://github.com/valeriosillari/zitronenstrasse/commit/74cb3bec7442a534016b0796302b719d5c8a64e5))
+
 ## [24.10.2](https://github.com/valeriosillari/zitronenstrasse/compare/24.10.1...24.10.2) (2026-12-10)
 
 
