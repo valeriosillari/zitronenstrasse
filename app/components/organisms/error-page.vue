@@ -1,5 +1,5 @@
 <template>
-    <div class="error-container">
+    <div class="b-error-page">
         <div class="container">
             <!-- css bg as svg | compass -->
             <span class="svg-icon-compass" />
@@ -9,7 +9,7 @@
             <NuxtLink
                 :to="HOME_LINK.url"
                 :external="isReloadHome"
-                class="error-home-link"
+                class="btn is-error-home-link"
             >
                 Back to Homepage
             </NuxtLink>
@@ -38,21 +38,9 @@ useHead({
 </script>
 
 <style lang="sass">
-.error-container
-    margin: 40px auto
+.b-error-page
+    padding: $space_04 $space_00
     text-align: center
-
-.error-home-link
-    display: inline-block
-    background: $color_btn_bg
-    border: 1px solid $color_btn_border
-    color: $color_btn_txt
-    padding: 4px 7.5px
-    text-decoration: none
-
-    &:hover
-        border-color: $color_btn_border_hvr
-        color: $color_btn_txt_hvr
 
 .svg-icon-compass
     display: block
