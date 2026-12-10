@@ -1,9 +1,6 @@
 <template>
     <NuxtLayout>
-        <OrganismsErrorPage
-            :title="error.statusMessage"
-            is-reload-home
-        />
+        <OrganismsErrorPage :title="error.statusMessage" is-reload-home />
     </NuxtLayout>
 </template>
 
