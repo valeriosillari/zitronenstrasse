@@ -15,25 +15,24 @@ const API_URL_FULL_ORIGINAL = `https://graphql.contentful.com/content/v1/spaces/
 
 // empty by default, to avoid warning on package install
 let APP_ROOT_URL = ''
+// local development
 if (process.env.NODE_ENV === 'development') {
     APP_ROOT_URL = `http://localhost:${LOCAL_PORT}`
 }
 // when build or generate locally
 if (process.env.NODE_ENV === 'production' && !process.env.VERCEL_URL) {
-    APP_ROOT_URL = 'http://localhost::3000'
+    APP_ROOT_URL = 'http://localhost:3000'
 }
+// deployed, as preview (feature branch) or production (main branch)
 if (process.env.NODE_ENV === 'production' && process.env.VERCEL_URL) {
-    // feature branch deployed
-    APP_ROOT_URL = `https://${process.env.VERCEL_URL}`
+    // preview branch and preview url by default
+    let deploymentHost = process.env.VERCEL_URL
 
-    // MAIN / PROD branch
-    if (
-        process.env.VERCEL_PROJECT_PRODUCTION_URL &&
-        process.env.VERCEL_GIT_COMMIT_REF &&
-        process.env.VERCEL_GIT_COMMIT_REF === 'main'
-    ) {
-        APP_ROOT_URL = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    if (process.env.VERCEL_ENV === 'production') {
+        deploymentHost =
+            process.env.VERCEL_PROJECT_PRODUCTION_URL || deploymentHost
     }
+    APP_ROOT_URL = `https://${deploymentHost}`
 }
 
 const CONFIG: TypeConfig = {
