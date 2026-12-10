@@ -18,6 +18,8 @@ const route = useRoute()
 // for no-js logic (as Modernizr)
 const isHtmlClassJsEnabled = ref(false)
 
+const { sentryEnvironment } = useRuntimeConfig().public
+
 useHead({
     htmlAttrs: {
         class: computed(() => (isHtmlClassJsEnabled.value ? 'js' : 'no-js')),
@@ -43,6 +45,8 @@ onMounted(() => {
     isHtmlClassJsEnabled.value = true
 
     console.log('🚀')
+
+    console.log(`Sentry / deploy environment >>> ${sentryEnvironment} <<<`)
 })
 </script>
 
