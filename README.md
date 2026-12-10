@@ -50,8 +50,6 @@ Meaning: you can generate at deploy, but then you should use a GraphQL an "exter
 
 ### TODO
 
-- remove Sentry test page and test API endpoint
-
 - remove bun and set NPM or YARN (so I can use Volta properly for node + package manager)
 - check warning on pipeline (vercel)
 - devTools v4 (now beta with minor issues)
