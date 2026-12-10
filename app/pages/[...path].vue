@@ -1,5 +1,7 @@
 <template>
-    <div class="b-page-detail">
+    <OrganismsErrorPage v-if="!page" />
+
+    <div v-else class="b-page-detail">
         <div class="container">
             <h1>
                 {{ pageTitle }}
@@ -43,16 +45,8 @@ if (error.value) {
 
 const page = data.value?.pageCollection?.items[0]
 
-const pageNotFoundError = () => {
-    return createError({
-        statusCode: 404,
-        message: 'Page not found. YO',
-        fatal: true,
-    })
-}
-
 if (!page) {
-    throw pageNotFoundError()
+    setResponseStatus(404, 'Not Found')
 }
 
 const pageTitle = computed(() => {
@@ -72,42 +66,44 @@ const pageMetaTitle = computed(() => {
 
 const urlDynamicUrl = `${runtimeConfig.public.appMainUrl}${route.fullPath}`
 
-useHead({
-    title: pageMetaTitle,
-    meta: [
-        {
-            // FB + Linkedin
-            property: 'og:title',
-            content: pageMetaTitle,
-        },
+if (page) {
+    useHead({
+        title: pageMetaTitle,
+        meta: [
+            {
+                // FB + Linkedin
+                property: 'og:title',
+                content: pageMetaTitle,
+            },
 
-        {
-            property: 'og:url',
-            content: urlDynamicUrl,
-        },
+            {
+                property: 'og:url',
+                content: urlDynamicUrl,
+            },
 
-        {
-            property: 'og:image:alt',
-            content: pageMetaTitle,
-        },
+            {
+                property: 'og:image:alt',
+                content: pageMetaTitle,
+            },
 
-        {
-            name: 'twitter:title',
-            content: pageMetaTitle,
-        },
+            {
+                name: 'twitter:title',
+                content: pageMetaTitle,
+            },
 
-        {
-            name: 'twitter:image:alt',
-            content: pageMetaTitle,
-        },
-    ],
-    link: [
-        {
-            rel: 'canonical',
-            href: urlDynamicUrl,
-        },
-    ],
-})
+            {
+                name: 'twitter:image:alt',
+                content: pageMetaTitle,
+            },
+        ],
+        link: [
+            {
+                rel: 'canonical',
+                href: urlDynamicUrl,
+            },
+        ],
+    })
+}
 </script>
 
 <style lang="sass">
